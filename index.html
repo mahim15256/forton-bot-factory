@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forton Bot Factory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d19;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151d35}
+header h2{margin:0;color:#65a7ff}
+header p{color:#aab5cc;margin-bottom:0}
+main{padding:18px;padding-bottom:90px}
+.card{background:#171f32;border:1px solid #293653;border-radius:16px;padding:18px;margin-bottom:16px}
+h3{margin-top:0}
+button{border:0;border-radius:10px;padding:13px;background:#287cff;color:white;font-weight:bold;width:100%;font-size:15px}
+.stat{display:flex;gap:12px}
+.stat .card{flex:1;text-align:center}
+.number{font-size:25px;color:#65a7ff;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;background:#151d30;padding:10px 3px}
+nav button{background:transparent;color:#bdc9df;font-size:12px;padding:10px 3px;flex:1}
+nav button.active{color:#65a7ff}
+.page{display:none}
+.page.active{display:block}
+.note{color:#aab5cc;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h2>🤖 Forton Bot Factory</h2>
+<p>Manage your Telegram bots</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="card">
+<h3>Welcome to Forton 👋</h3>
+<p>আপনার Telegram Bot পরিচালনা করুন এক জায়গা থেকে।</p>
+</div>
+<div class="stat">
+<div class="card"><div class="number">0</div>My Bots</div>
+<div class="card"><div class="number">0</div>Working</div>
+</div>
+<div class="card">
+<h3>🚀 Create Your Bot</h3>
+<p class="note">নিজের Bot পরিচালনার জন্য নিরাপদ সংযোগ ব্যবস্থা তৈরি হচ্ছে।</p>
+<button onclick="showPage('create')">Create Bot</button>
+</div>
+<div class="card">
+<h3>⚡ Features</h3>
+<p>🤖 Bot Management</p>
+<p>👥 Group & Channel Settings</p>
+<p>❤️ Auto Reaction Settings</p>
+<p>🔔 Notifications</p>
+</div>
+</section>
+
+<section id="create" class="page">
+<div class="card">
+<h3>🤖 Connect Your Bot</h3>
+<p>নিজের Telegram Bot নিরাপদভাবে যুক্ত করার ব্যবস্থা শিগগিরই তৈরি হবে।</p>
+<p class="note">⚠️ Bot Token কখনো প্রকাশ্যে বা অপরিচিত ওয়েবসাইটে দেবেন না।</p>
+</div>
+</section>
+
+<section id="bots" class="page">
+<div class="card">
+<h3>📋 All Bots</h3>
+<p>এখনো কোনো Bot যুক্ত হয়নি।</p>
+</div>
+</section>
+
+<section id="groups" class="page">
+<div class="card">
+<h3>👥 My Groups</h3>
+<p>Group ও Channel পরিচালনার ব্যবস্থা শিগগিরই আসছে।</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h3>⚙️ Settings</h3>
+<p>Forton Bot Factory</p>
+<p class="note">Version 1.0 — Demo</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+<button onclick="showPage('create',this)">🤖<br>Create</button>
+<button onclick="showPage('bots',this)">📋<br>My Bots</button>
+<button onclick="showPage('groups',this)">👥<br>Groups</button>
+<button onclick="showPage('settings',this)">⚙️<br>Settings</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+else document.querySelector('nav button').classList.add('active');
+}
+</script>
+</body>
+</html>
